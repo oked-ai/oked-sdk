@@ -2,7 +2,7 @@
   "name": "oked",
   "displayName": "OKed",
   "version": "0.6.27",
-  "description": "Ask a person before Claude Code runs a risky action. Decisions happen in Telegram or on the web dashboard.",
+  "description": "Ask a person before Claude Code runs a risky action. Decisions happen in Telegram, on the web dashboard, or in the OKed iPhone app (https://apps.apple.com/app/oked/id6824192679).",
   "author": {
     "name": "OKed",
     "email": "contact@oked.ai",

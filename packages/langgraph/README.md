@@ -3,7 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/@oked/langgraph.svg)](https://www.npmjs.com/package/@oked/langgraph)
 [![License: Apache-2.0](https://img.shields.io/npm/l/@oked/langgraph.svg)](./LICENSE)
 
-OKed for [LangGraph.js](https://github.com/langchain-ai/langgraphjs) and LangChain tools. Wrap a tool, and a risky call waits for a person in Telegram or on the [web dashboard](https://oked.ai/dashboard) before it runs. The iPhone app is coming soon.
+OKed for [LangGraph.js](https://github.com/langchain-ai/langgraphjs) and LangChain tools. Wrap a tool, and a risky call waits for a person in Telegram, on the [web dashboard](https://oked.ai/dashboard), or in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679) before it runs.
 
 `withOkedApproval` wraps one tool. `withOkedApprovals` wraps a list. Pass that list to `ToolNode` or `createReactAgent`. Denied, timed out, and failed approvals do not run the tool. The model gets a result that says the action was not run.
 
@@ -75,7 +75,7 @@ The wrapper gates `invoke`, `call`, `func`, and `batch`. `ToolNode` and `createR
 
 LangGraph's `interrupt()`, and `interruptBefore` / `interruptAfter` on `createReactAgent`, pause the graph until the code that invoked the graph resumes it with `Command({ resume })`. That person is whoever is driving the process. They need a checkpointer, and a resume that forgets to check the decision runs the tool.
 
-OKed's person is on Telegram or the web dashboard. `approve()` already waits for them (10 minutes on the server, 630 seconds in the client). Doing that wait inside the tool, before the tool body, means:
+OKed's person is on Telegram, the web dashboard, or the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679). `approve()` already waits for them (10 minutes on the server, 630 seconds in the client). Doing that wait inside the tool, before the tool body, means:
 
 - `ToolNode` and `createReactAgent` do not need a checkpointer or a resume step.
 - A denial cannot be skipped by resuming the graph.

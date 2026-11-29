@@ -3,9 +3,9 @@
  *
  * Registers a `before_tool_call` hook that runs for every tool the agent
  * invokes (built-in or skill-registered). For tool calls classified as
- * sensitive, the hook freezes the agent and asks for a human approval via
- * Telegram or the OKed dashboard. The agent only proceeds on Approve;
- * any other outcome blocks the call.
+ * sensitive, the hook freezes the agent and asks for a human approval in
+ * Telegram, on the OKed dashboard, or in the OKed iPhone app. The agent
+ * only proceeds on Approve; any other outcome blocks the call.
  *
  * Failure semantics: fail safe always. If the OKed backend is unreachable,
  * if the approval times out, or if the response is malformed, the tool call
@@ -173,7 +173,7 @@ function readHostVersion(api: OpenClawPluginApi): string {
 }
 
 const LISTING_DESCRIPTION =
-  "Pauses risky OpenClaw actions, like rm -rf, force-push, destructive SQL and prod deploys, until you approve them in Telegram or on the OKed web dashboard. Everything else just runs. Every decision gets a signed receipt.";
+  "Pauses risky OpenClaw actions, like rm -rf, force-push, destructive SQL and prod deploys, until you approve them in Telegram, on the OKed web dashboard, or in the OKed iPhone app (https://apps.apple.com/app/oked/id6824192679). Everything else just runs. Every decision gets a signed receipt.";
 
 const plugin = {
   id: PLUGIN_ID,

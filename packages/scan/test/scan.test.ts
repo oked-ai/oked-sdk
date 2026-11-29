@@ -221,7 +221,7 @@ describe("fixture transcripts", () => {
     assert.equal(text.includes("high_stakes"), false);
     assert.equal(text.includes("file_delete"), false);
     assert.equal(text.includes("unknown_bash"), false);
-    assert.match(text, /The iPhone app is coming soon/);
+    assert.equal(text.includes("OKed iPhone app (https://apps.apple.com/app/oked/id6824192679)"), true);
     assert.match(text, /https:\/\/oked\.ai\/dashboard/);
     assert.equal(text.includes("Tiers come from"), false);
     assert.equal(text.includes("not containing child processes"), false);
@@ -229,7 +229,7 @@ describe("fixture transcripts", () => {
     assert.equal(report.notes.some((note) => note.startsWith("Tiers come from")), true);
     assert.equal(report.notes.some((note) => note.includes("Bash sandbox")), true);
     assert.equal(report.notes.some((note) => note.includes("Codex hook")), true);
-    assert.equal(report.notes.at(-1)?.includes("The iPhone app is coming soon"), true);
+    assert.equal(report.notes.at(-1)?.includes("OKed iPhone app (https://apps.apple.com/app/oked/id6824192679)"), true);
     const vercel = report.commands.find((command) => command.host === "claude-code" && command.command === "vercel --prod");
     assert.equal(vercel?.category, "deploy");
     assert.equal(vercel?.tier, "high_stakes");
@@ -245,7 +245,7 @@ describe("fixture transcripts", () => {
     assert.match(verbose, /Claude Code is classified with the Bash sandbox not containing child processes/);
     assert.match(verbose, /Codex is classified the way the Codex hook classifies commands/);
     assert.match(verbose, /7 high-stakes commands would have waited for your yes, including 3 rm -rf \/ file delete, 2 force-pushes and 2 prod deploys\. 2 worth a look would also have waited\./);
-    assert.equal(verbose.split("The iPhone app is coming soon").length - 1, 1);
+    assert.equal(verbose.split("OKed iPhone app (https://apps.apple.com/app/oked/id6824192679)").length - 1, 1);
     assert.equal(verbose.split("Tiers come from").length - 1, 1);
   });
 
@@ -395,7 +395,7 @@ describe("missing directories", () => {
     assert.equal(text.includes("OKed would have paused"), false);
     assert.equal(text.includes("including"), false);
     assert.equal(text.includes("Tiers come from"), false);
-    assert.match(text, /The iPhone app is coming soon/);
+    assert.equal(text.includes("OKed iPhone app (https://apps.apple.com/app/oked/id6824192679)"), true);
     const verbose = formatReport(report, { verbose: true });
     assert.match(verbose, /Tiers come from @oked\/sdk classify\(\)/);
     assert.equal(verbose.includes("No risky commands found"), false);
@@ -456,7 +456,10 @@ describe("source does not use a network module", () => {
       assert.equal(text.includes("OKED_BACKEND_URL"), false, file);
       const emails = text.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) ?? [];
       for (const email of emails) assert.equal(email, "contact@oked.ai", file);
-      if (text.includes("iPhone")) assert.match(text, /coming soon/);
+      if (text.includes("iPhone")) {
+        assert.equal(text.includes("https://apps.apple.com/app/oked/id6824192679"), true, file);
+        assert.equal(text.includes("coming soon"), false, file);
+      }
     }
   });
 });
@@ -542,7 +545,7 @@ describe("cli", () => {
 });
 
 describe("closing call to action", () => {
-  const decision = "Decisions happen in Telegram or on the web dashboard (https://oked.ai/dashboard). The iPhone app is coming soon.";
+  const decision = "Decisions happen in Telegram, on the web dashboard (https://oked.ai/dashboard), or in the OKed iPhone app (https://apps.apple.com/app/oked/id6824192679).";
   const classification = "Tiers come from @oked/sdk classify(), the same function the hooks call. Custom rules are not applied.";
 
   function row(category: string, tier: CommandRow["tier"] = "high_stakes", routine = false): CommandRow {

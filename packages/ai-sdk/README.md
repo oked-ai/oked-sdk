@@ -3,7 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/@oked/ai-sdk.svg)](https://www.npmjs.com/package/@oked/ai-sdk)
 [![License: Apache-2.0](https://img.shields.io/npm/l/@oked/ai-sdk.svg)](./LICENSE)
 
-OKed for the [Vercel AI SDK](https://ai-sdk.dev) (`ai`). Risky tool calls wait for a person, in Telegram or on the [web dashboard](https://oked.ai/dashboard), before `execute` runs. The iPhone app is coming soon. Questions: [contact@oked.ai](mailto:contact@oked.ai).
+OKed for the [Vercel AI SDK](https://ai-sdk.dev) (`ai`). Risky tool calls wait for a person, in Telegram, on the [web dashboard](https://oked.ai/dashboard), or in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679), before `execute` runs. Questions: [contact@oked.ai](mailto:contact@oked.ai).
 
 AI SDK 7 decides this on the call, through `toolApproval`. `okedToolApproval()` waits on `approve()` from [`@oked/sdk`](../sdk) and answers in that same call. A denial or a timeout comes back as `{ type: "denied", reason }`. The AI SDK does not run the tool, and the reason is the `execution-denied` result the model reads.
 

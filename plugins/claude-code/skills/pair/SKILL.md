@@ -4,7 +4,7 @@ description: Pair this Claude Code install with OKed and save the API key. Use w
 
 Pair this machine with OKed so risky Claude Code actions can wait for a person.
 
-Decisions are made in Telegram or on the web dashboard at https://oked.ai/dashboard. The iPhone app is coming soon. Questions go to contact@oked.ai.
+Decisions are made in Telegram, on the web dashboard at https://oked.ai/dashboard, or in the OKed iPhone app at https://apps.apple.com/app/oked/id6824192679. The app approves or denies with Face ID. Questions go to contact@oked.ai.
 
 Do this:
 
@@ -14,7 +14,7 @@ Do this:
 node "${CLAUDE_PLUGIN_ROOT}/scripts/oked-hook.mjs" pair --no-browser
 ```
 
-2. Show the user the pairing link the script prints. They open it and approve in Telegram or on the web dashboard. The iPhone app is coming soon. A terminal also prints a QR code of that link. The phone camera opens the link in the browser.
+2. Show the user the pairing link the script prints. They open it and approve in Telegram or on the web dashboard. A terminal also prints a QR code of that link. The phone camera opens the link in the browser. Later approvals can be done in Telegram, on the web dashboard, or in the OKed iPhone app (https://apps.apple.com/app/oked/id6824192679).
 
 3. If the script says the API key was saved to the plugin configuration, tell the user to start a new Claude Code session. Do not ask them to paste the key.
 

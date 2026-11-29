@@ -3,7 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/@oked/cursor.svg)](https://www.npmjs.com/package/@oked/cursor)
 [![License: Apache-2.0](https://img.shields.io/npm/l/@oked/cursor.svg)](./LICENSE)
 
-Cursor agent hook. Sensitive actions wait for a person in Telegram or on the [web dashboard](https://oked.ai/dashboard) before Cursor continues. The iPhone app is coming soon. Questions: [contact@oked.ai](mailto:contact@oked.ai).
+Cursor agent hook. Sensitive actions wait for a person in Telegram, on the [web dashboard](https://oked.ai/dashboard), or in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679) before Cursor continues. Questions: [contact@oked.ai](mailto:contact@oked.ai).
 
 Safe actions are allowed by the hook, with no notification. Warning actions are allowed and logged. OKed asks only for `review` and `high_stakes`.
 
@@ -70,7 +70,7 @@ Cloud agents load project hooks only (`.cursor/hooks.json`). `preToolUse` fires 
 1. Cursor runs `oked-cursor-hook` before the tool call. The hook is a separate process.
 2. The hook classifies the action locally. `safe` and `warning` do not wait on the network, unless a cached user rule matches.
 3. For `review` and `high_stakes`, it sends an approval request.
-4. You decide in Telegram or on the web dashboard. Web push is optional.
+4. You decide in Telegram, on the web dashboard, or in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679). Web push is optional.
 5. Approve, and the hook prints `{"permission":"allow"}`. Deny or time out, and it prints `permission: "deny"` with `user_message` and `agent_message`.
 
 `preToolUse` accepts `"ask"` and does not enforce it ([Cursor hooks](https://cursor.com/docs/hooks)). This hook never prints `ask`. If this device is not paired, the hook denies. The reason is `Pair first: run oked-cursor init`.
@@ -123,7 +123,7 @@ You can paste one receipt at [oked.ai/docs/#verify](https://oked.ai/docs#verify)
 
 Explicit denials, invalid API keys, and receipts that do not verify deny the action. If the backend is unreachable, OKed denies `high_stakes` and, by default, allows lower tiers. Set `OKED_STRICT_FAIL_CLOSED=1` to deny every sensitive action during an outage.
 
-HTTP 429 (too many approvals already waiting) is not an outage: the action is denied until those are decided in Telegram or on the dashboard.
+HTTP 429 (too many approvals already waiting) is not an outage: the action is denied until those are decided in Telegram, on the dashboard, or in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679).
 
 If the hook cannot parse its stdin, it denies. A bad payload must not become a silent allow.
 

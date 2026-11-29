@@ -1,7 +1,7 @@
 {
   "name": "@oked/ai-sdk",
   "version": "0.6.27",
-  "description": "OKed for the Vercel AI SDK. Risky tool calls wait for a person in Telegram or on the web dashboard before they run.",
+  "description": "OKed for the Vercel AI SDK. Risky tool calls wait for a person in Telegram, on the web dashboard, or in the OKed iPhone app before they run.",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

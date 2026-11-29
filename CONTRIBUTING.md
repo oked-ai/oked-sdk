@@ -1,6 +1,6 @@
 # Contributing
 
-Questions and security reports go to [contact@oked.ai](mailto:contact@oked.ai). Do not send vulnerability reports to a personal address. The iPhone app is coming soon. People decide in Telegram and on the [web dashboard](https://oked.ai/dashboard).
+Questions and security reports go to [contact@oked.ai](mailto:contact@oked.ai). Do not send vulnerability reports to a personal address. People decide in Telegram, on the [web dashboard](https://oked.ai/dashboard), and in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679).
 
 ## Layout
 

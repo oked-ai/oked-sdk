@@ -1,6 +1,6 @@
 # OKed
 
-OKed asks a person before Claude Code runs a risky action. Safe actions are not sent for approval. You decide in Telegram or on the [web dashboard](https://oked.ai/dashboard). The iPhone app is coming soon. Questions: [contact@oked.ai](mailto:contact@oked.ai).
+OKed asks a person before Claude Code runs a risky action. Safe actions are not sent for approval. You decide in Telegram, on the [web dashboard](https://oked.ai/dashboard), or in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679). The app approves or denies with Face ID. Questions: [contact@oked.ai](mailto:contact@oked.ai).
 
 This hook never approves a tool call and never changes the tool input. A denial, a timeout, or too many waiting approvals returns `deny`. An unpaired device returns `ask`. A safe action, a warning, and an action a person already approved return no permission decision, so Claude Code's normal permission flow applies.
 
@@ -17,7 +17,7 @@ From a shell, the same two steps are `claude plugin marketplace add oked-ai/oked
 
 ## Pair
 
-Run `/oked:pair`. The script prints a pairing link and, in a terminal, a QR code. Open the link and approve it in Telegram or on the web dashboard. The iPhone app is coming soon. The script then saves the API key into the plugin's API key field when the `claude` command can do that. Otherwise it prints the key once so you can paste it into `/plugin configure oked@oked`. Do not paste the key into the chat.
+Run `/oked:pair`. The script prints a pairing link and, in a terminal, a QR code. Open the link and approve it in Telegram or on the web dashboard. A later approval can also be done in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679). The script then saves the API key into the plugin's API key field when the `claude` command can do that. Otherwise it prints the key once so you can paste it into `/plugin configure oked@oked`. Do not paste the key into the chat.
 
 The API key field is marked sensitive. Claude Code stores it outside `settings.json` and passes it to the hook as `CLAUDE_PLUGIN_OPTION_APIKEY`. This plugin reads the API key only from that field. While it is empty, a risky action returns `ask`, so Claude Code's own permission prompt can decide.
 
@@ -29,7 +29,7 @@ An optional GitHub token field is marked sensitive too. Claude Code passes it as
 
 When a risky tool call needs a person, this plugin sends the tool name, the command text or other tool input, the working directory, the session id, and a short description of the action to https://api.oked.ai/api/v1/approve so a person can approve or deny it.
 
-That text is what you see on the approval card in Telegram and on the web dashboard.
+That text is what you see on the approval card in Telegram, on the web dashboard, and in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679).
 
 Safe and warning actions are classified on this machine.
 
