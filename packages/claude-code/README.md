@@ -3,7 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/@oked/claude-code.svg)](https://www.npmjs.com/package/@oked/claude-code)
 [![License: Apache-2.0](https://img.shields.io/npm/l/@oked/claude-code.svg)](./LICENSE)
 
-Claude Code hook. Sensitive actions wait for a person in Telegram or on the [web dashboard](https://oked.ai/dashboard) before Claude Code continues. The iPhone app is coming soon.
+Claude Code hook. Sensitive actions wait for a person in Telegram, on the [web dashboard](https://oked.ai/dashboard), or in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679) before Claude Code continues.
 
 The gate itself is [`@oked/hook-core`](../hook-core) (`decide()`): classify, wait, check the signed receipt, fail closed. This package still reads Claude's stdin and writes Claude's `hookSpecificOutput`. Behavior is unchanged. An unpaired device returns `ask`. An allow is an explicit `permissionDecision`. `oked init` still writes the same hook entry, including the 690 second timeout.
 
@@ -80,7 +80,7 @@ The hook also reads the project `.claude/settings.json`. A `false` for `allowUns
 1. Claude Code runs the `PreToolUse` hook (`oked-hook`) before the tool call. The hook is a separate process.
 2. The hook classifies the action locally. `safe` and `warning` do not wait on the network, unless a cached user rule matches and the action has to be sent to the backend.
 3. For `review` and `high_stakes`, it sends an approval request.
-4. You decide in Telegram or on the web dashboard. Web push is optional.
+4. You decide in Telegram, on the web dashboard, or in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679). Web push is optional.
 5. Approve, and Claude continues. Deny or time out, and the tool call is denied.
 
 If this device is not paired, the hook returns `ask`, so Claude Code's own permission prompt can decide.

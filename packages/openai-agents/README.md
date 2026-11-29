@@ -3,7 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/@oked/openai-agents.svg)](https://www.npmjs.com/package/@oked/openai-agents)
 [![License: Apache-2.0](https://img.shields.io/npm/l/@oked/openai-agents.svg)](./LICENSE)
 
-OKed for the [OpenAI Agents SDK](https://openai.github.io/openai-agents-js/) (`@openai/agents`). Risky tool calls wait for a person, in Telegram or on the [web dashboard](https://oked.ai/dashboard), before they run. The iPhone app is coming soon.
+OKed for the [OpenAI Agents SDK](https://openai.github.io/openai-agents-js/) (`@openai/agents`). Risky tool calls wait for a person, in Telegram, on the [web dashboard](https://oked.ai/dashboard), or in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679), before they run.
 
 Calling `approve()` yourself inside every tool still works. This package is the version you do not have to repeat.
 
@@ -155,7 +155,7 @@ If you set `timeoutMs` on the function tool itself, it is raised to at least the
 
 A cached user rule that matches a safe or warning call sends that call to the approval service, which applies the rule. `alwaysAllow` does not consult rules.
 
-Failure handling: no API key denies. An invalid key denies. A receipt that does not verify denies. HTTP 429 (too many approvals already waiting) denies until those are decided in Telegram or on the dashboard. An unreachable approval service denies `high_stakes` and, by default, allows lower tiers. Any other unexpected error denies. None of these run the tool.
+Failure handling: no API key denies. An invalid key denies. A receipt that does not verify denies. HTTP 429 (too many approvals already waiting) denies until those are decided in Telegram, on the dashboard, or in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679). An unreachable approval service denies `high_stakes` and, by default, allows lower tiers. Any other unexpected error denies. None of these run the tool.
 
 ## Output schemas
 

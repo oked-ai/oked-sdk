@@ -78,6 +78,11 @@ try {
     assert.match(out, /Paired ✓  API key oked_tes\.\.\. saved to /);
     assert.match(out, /No Claude Code hook was added/);
     assert.match(out, /^  Open this link:$/m, "--no-browser opens no browser");
+    assert.match(
+      out,
+      /Approve in the OKed iPhone app \(App Store: https:\/\/apps\.apple\.com\/app\/oked\/id6824192679\), Telegram, or the web dashboard\./,
+    );
+    assert.doesNotMatch(out, /coming soon/);
     assert.doesNotMatch(out, /Couldn't open your browser/, "--no-browser tried no browser");
     assert.ok(!out.includes(NEW_KEY), "the full key is never printed");
     const saved = JSON.parse(readFileSync(config, "utf8"));

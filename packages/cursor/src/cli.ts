@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { existsSync } from "fs";
-import { maskKey, pairDevice, writeOkedConfig, type ClaudeHookHit } from "@oked/hook-core";
+import { maskKey, pairDevice, pairFooter, writeOkedConfig, type ClaudeHookHit } from "@oked/hook-core";
 import { OKedClient, OKED_CONFIG_PATH } from "@oked/sdk";
 import { cursorHookInstalled, hooksPath, installCursorHook, uninstallCursorHook } from "./install.js";
 import { CLIENT_VERSION, PAIR_COMMAND } from "./version.js";
@@ -8,10 +8,6 @@ import { CLIENT_VERSION, PAIR_COMMAND } from "./version.js";
 const BACKEND = process.env.OKED_BACKEND_URL || "https://api.oked.ai";
 const NO_BROWSER = process.argv.includes("--no-browser");
 const NATIVE = process.argv.includes("--native");
-
-function footer(uri: string): [string, string] {
-  return [`  (Or visit ${uri} and enter the code above.)`, "  The iPhone app is coming soon."];
-}
 
 function printClaudeHits(hits: ClaudeHookHit[]): void {
   for (const hit of hits) console.log(`  ${hit.scope}: ${hit.path}`);
@@ -64,7 +60,7 @@ async function init(): Promise<void> {
     noBrowser: NO_BROWSER,
     retryCommand: PAIR_COMMAND,
     scanLine: "  Or scan this with your phone camera. It opens the pairing page in the browser.",
-    footerLines: footer,
+    footerLines: pairFooter,
   });
   if (!apiKey) return;
   writeOkedConfig(apiKey, BACKEND);

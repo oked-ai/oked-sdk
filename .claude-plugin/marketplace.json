@@ -1,6 +1,6 @@
 {
   "name": "oked",
-  "description": "OKed plugins. Risky agent actions wait for a person in Telegram or on the web dashboard.",
+  "description": "OKed plugins. Risky agent actions wait for a person in Telegram, on the web dashboard, or in the OKed iPhone app (https://apps.apple.com/app/oked/id6824192679).",
   "owner": {
     "name": "OKed",
     "email": "contact@oked.ai",
@@ -10,7 +10,7 @@
     {
       "name": "oked",
       "source": "./plugins/claude-code",
-      "description": "Ask a person before Claude Code runs a risky action.",
+      "description": "Ask a person before Claude Code runs a risky action. Decisions happen in Telegram, on the web dashboard, or in the OKed iPhone app (https://apps.apple.com/app/oked/id6824192679).",
       "displayName": "OKed"
     }
   ]

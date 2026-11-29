@@ -1,6 +1,6 @@
 # Docs
 
-Decisions are made in Telegram and on the [web dashboard](https://oked.ai/dashboard). The iPhone app is coming soon. Contact is [contact@oked.ai](mailto:contact@oked.ai).
+Decisions are made in Telegram, on the [web dashboard](https://oked.ai/dashboard), and in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679). The app approves or denies with Face ID. Contact is [contact@oked.ai](mailto:contact@oked.ai).
 
 | Doc | What it covers |
 |---|---|

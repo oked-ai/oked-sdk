@@ -1,6 +1,6 @@
 # oked-langgraph
 
-Python package for [LangGraph](https://github.com/langchain-ai/langgraph) and LangChain tools. This is the Python integration, not the Node.js `@oked/langgraph` package. Wrap a tool, and a risky call waits for a person in Telegram or on the [web dashboard](https://oked.ai/dashboard) before it runs. The iPhone app is coming soon.
+Python package for [LangGraph](https://github.com/langchain-ai/langgraph) and LangChain tools. This is the Python integration, not the Node.js `@oked/langgraph` package. Wrap a tool, and a risky call waits for a person in Telegram, on the [web dashboard](https://oked.ai/dashboard), or in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679) before it runs.
 
 `with_oked_approval` wraps one tool. `with_oked_approvals` wraps a list. Pass that list to `ToolNode` or `create_react_agent`. A denial, a timeout, or a failed approval does not run the tool. The model gets a result that says the action was not run and not to retry it.
 
@@ -71,7 +71,7 @@ LangGraph 1.0 also offers `create_agent` from the `langchain` package. Pass the 
 
 LangGraph's `interrupt()`, and `interrupt_before` / `interrupt_after`, pause the graph until the code that invoked the graph resumes it. That person is whoever is driving the process. They need a checkpointer, and a resume that skips the check runs the tool.
 
-OKed's person is on Telegram or the web dashboard. `approve()` already waits for them (10 minutes on the server, 630 seconds in the client). Doing that wait inside the tool means:
+OKed's person is on Telegram, the web dashboard, or the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679). `approve()` already waits for them (10 minutes on the server, 630 seconds in the client). Doing that wait inside the tool means:
 
 - `ToolNode` and `create_react_agent` do not need a checkpointer or a resume step.
 - A denial cannot be skipped by resuming the graph.

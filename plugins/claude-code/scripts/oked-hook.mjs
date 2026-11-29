@@ -5622,6 +5622,11 @@ function penaltyScore(m) {
 __name(penaltyScore, "penaltyScore");
 
 // packages/hook-core/src/pair.ts
+var APPROVAL_PLACES = "Approve in the OKed iPhone app (App Store: https://apps.apple.com/app/oked/id6824192679), Telegram, or the web dashboard.";
+function pairFooter(verificationUri) {
+  return [`  (Or visit ${verificationUri} and enter the code above.)`, `  ${APPROVAL_PLACES}`];
+}
+__name(pairFooter, "pairFooter");
 function maskKey(key) {
   return `${key.slice(0, 8)}...`;
 }
@@ -5779,10 +5784,7 @@ async function pairDevice(opts) {
   }
   console.log(`    ${code.verification_uri_complete}`);
   console.log("");
-  const footer = typeof opts.footerLines === "function" ? opts.footerLines(code.verification_uri) : opts.footerLines ?? [
-    `  (Or visit ${code.verification_uri} and enter the code above,`,
-    "  or enter it in the OKed app on your iPhone.)"
-  ];
+  const footer = typeof opts.footerLines === "function" ? opts.footerLines(code.verification_uri) : opts.footerLines ?? pairFooter(code.verification_uri);
   console.log(footer[0]);
   console.log(footer[1]);
   console.log("");
@@ -5923,10 +5925,7 @@ async function runPair() {
     noBrowser,
     retryCommand: "/oked:pair",
     scanLine: "  Or scan this with your phone camera:",
-    footerLines: /* @__PURE__ */ __name((verificationUri) => [
-      `  (Or visit ${verificationUri} and enter the code above.)`,
-      "  Approve in Telegram or on the web dashboard. The iPhone app is coming soon."
-    ], "footerLines")
+    footerLines: pairFooter
   });
   if (!apiKey) return;
   const saved = await savePluginConfig(apiKey);

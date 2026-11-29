@@ -6,6 +6,15 @@ import { createInterface } from "readline";
 import { loadOKedConfig, OKED_CONFIG_PATH } from "@oked/sdk";
 import { renderQR } from "./qr.js";
 
+/** Where a person approves. Short enough for a terminal footer. */
+export const APPROVAL_PLACES =
+  "Approve in the OKed iPhone app (App Store: https://apps.apple.com/app/oked/id6824192679), Telegram, or the web dashboard.";
+
+/** Two lines under a pairing link. */
+export function pairFooter(verificationUri: string): [string, string] {
+  return [`  (Or visit ${verificationUri} and enter the code above.)`, `  ${APPROVAL_PLACES}`];
+}
+
 /** The first 8 characters, never the whole key. */
 export function maskKey(key: string): string {
   return `${key.slice(0, 8)}...`;
@@ -123,14 +132,14 @@ export interface PairOptions {
   /** Print the link. Do not open a browser and do not touch the clipboard. */
   noBrowser?: boolean;
   /**
-   * Line printed above the QR code. Claude Code keeps the historical sentence.
-   * Other hosts should not imply the iPhone app is available.
+   * Line printed above the QR code. The QR is the pairing link. A phone
+   * camera opens that link in the browser.
    */
   scanLine?: string;
   /**
    * Two lines printed under the link. A function receives the verification
-   * URL. The default matches Claude Code. Other hosts should say the iPhone
-   * app is coming soon.
+   * URL. The default says you can approve in the OKed iPhone app, Telegram,
+   * or the web dashboard.
    */
   footerLines?: [string, string] | ((verificationUri: string) => [string, string]);
   /** Command named when pairing expires. Default `oked init`. */
@@ -245,10 +254,7 @@ export async function pairDevice(opts: PairOptions): Promise<string | null> {
   const footer =
     typeof opts.footerLines === "function"
       ? opts.footerLines(code.verification_uri)
-      : (opts.footerLines ?? [
-          `  (Or visit ${code.verification_uri} and enter the code above,`,
-          "  or enter it in the OKed app on your iPhone.)",
-        ]);
+      : (opts.footerLines ?? pairFooter(code.verification_uri));
   console.log(footer[0]);
   console.log(footer[1]);
   console.log("");

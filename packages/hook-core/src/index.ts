@@ -48,7 +48,7 @@ export {
   extractPatchPaths,
   mapPatch,
 } from "./normalize.js";
-export { pairDevice, writeOkedConfig, maskKey, type PairOptions } from "./pair.js";
+export { pairDevice, pairFooter, APPROVAL_PLACES, writeOkedConfig, maskKey, type PairOptions } from "./pair.js";
 export {
   claudeSandboxEnforced,
   readClaudeSandbox,

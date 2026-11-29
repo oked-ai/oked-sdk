@@ -3,7 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/@oked/codex.svg)](https://www.npmjs.com/package/@oked/codex)
 [![License: Apache-2.0](https://img.shields.io/npm/l/@oked/codex.svg)](./LICENSE)
 
-Codex CLI hook. Sensitive actions wait for a person in Telegram or on the [web dashboard](https://oked.ai/dashboard) before Codex continues. The iPhone app is coming soon. Questions: [contact@oked.ai](mailto:contact@oked.ai).
+Codex CLI hook. Sensitive actions wait for a person in Telegram, on the [web dashboard](https://oked.ai/dashboard), or in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679) before Codex continues. Questions: [contact@oked.ai](mailto:contact@oked.ai).
 
 Safe actions are allowed by the hook, with no notification. Warning actions are allowed and logged. OKed asks only for `review` and `high_stakes`.
 
@@ -68,7 +68,7 @@ Hosted tools such as web search do not run this hook. Codex does not send them t
 1. Codex runs `oked-codex-hook` before the tool call. The hook is a separate process. The matcher is `*`, so every local tool is included.
 2. The hook classifies the action locally. `safe` and `warning` do not wait on the network, unless a cached user rule matches.
 3. For `review` and `high_stakes`, it sends an approval request.
-4. You decide in Telegram or on the web dashboard. Web push is optional.
+4. You decide in Telegram, on the web dashboard, or in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679). Web push is optional.
 5. Approve, and the hook prints nothing. Codex treats empty output as success and continues. Deny or time out, and the hook prints `permissionDecision: "deny"` with the reason.
 
 An explicit `permissionDecision: "allow"` without `updatedInput` is not a normal allow in Codex. The current source marks it unsupported and still runs the tool (`permission_decision_allow_without_updated_input_fails_open` in `codex-rs/hooks/src/events/pre_tool_use.rs`). This hook never prints `allow`, and it never prints `ask`. `ask` is unsupported in the same way, and the tool would continue.
@@ -108,7 +108,7 @@ You can paste one receipt at [oked.ai/docs/#verify](https://oked.ai/docs#verify)
 
 Explicit denials, invalid API keys, and receipts that do not verify deny the action. If the backend is unreachable, OKed denies `high_stakes` and, by default, allows lower tiers. Set `OKED_STRICT_FAIL_CLOSED=1` to deny every sensitive action during an outage.
 
-HTTP 429 (too many approvals already waiting) is not an outage: the action is denied until those are decided in Telegram or on the dashboard.
+HTTP 429 (too many approvals already waiting) is not an outage: the action is denied until those are decided in Telegram, on the dashboard, or in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679).
 
 If the hook cannot parse its stdin, it denies. A bad payload must not become a silent allow.
 

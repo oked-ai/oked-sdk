@@ -3,7 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/@oked/openclaw-cli.svg)](https://www.npmjs.com/package/@oked/openclaw-cli)
 [![License: Apache-2.0](https://img.shields.io/npm/l/@oked/openclaw-cli.svg)](./LICENSE)
 
-Pairing CLI for the [`@oked/openclaw`](../openclaw) plugin. Approvals are decided in Telegram and on the [web dashboard](https://oked.ai/dashboard). The plugin requires OpenClaw 2026.5.4 or newer.
+Pairing CLI for the [`@oked/openclaw`](../openclaw) plugin. Approvals are decided in Telegram, on the [web dashboard](https://oked.ai/dashboard), or in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679). The plugin requires OpenClaw 2026.5.4 or newer.
 
 ```bash
 openclaw plugins install clawhub:@oked/openclaw
@@ -39,7 +39,7 @@ On OpenClaw 2026.10.9 a package name with no source locator is an npm install. T
 |---|---|
 | `oked-openclaw init` | Install the plugin if needed, pair this device, and update `openclaw.json` |
 | `oked-openclaw status` | Show install state, config, and whether `GET /health` on the backend succeeds |
-| `oked-openclaw test` | Send one `high_stakes` approval. Decide it in Telegram or on the dashboard. |
+| `oked-openclaw test` | Send one `high_stakes` approval. Decide it in Telegram, on the dashboard, or in the OKed iPhone app. |
 | `oked-openclaw uninstall` | Remove the OKed entry and run `openclaw plugins uninstall oked` |
 
 ## License

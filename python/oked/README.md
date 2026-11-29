@@ -2,7 +2,7 @@
 
 Python package for human approval of agent actions. This is the Python client, not the Node.js `@oked/sdk` package. Send a sensitive action to OKed, wait for a person, and continue only when they approve.
 
-Decisions are made in Telegram and on the [web dashboard](https://oked.ai/dashboard). The iPhone app is coming soon. [Sign up](https://oked.ai/signup) to get an API key. Questions: [contact@oked.ai](mailto:contact@oked.ai).
+Decisions are made in Telegram, on the [web dashboard](https://oked.ai/dashboard), and in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679). [Sign up](https://oked.ai/signup) to get an API key. Questions: [contact@oked.ai](mailto:contact@oked.ai).
 
 For LangGraph and LangChain tools, install [`oked-langgraph`](../oked-langgraph) instead of calling `approve` yourself.
 
@@ -49,7 +49,7 @@ if not result.approved:
 
 ## When something fails
 
-An explicit denial returns `approved=False` and is final. An invalid API key raises `OkedAuthError`. A receipt that does not verify, or an approval with no receipt, raises `OkedReceiptError`. HTTP 429 raises `OkedTooManyPendingError` (too many approvals are already waiting in Telegram or on the dashboard). Other HTTP errors raise `OkedHttpError`.
+An explicit denial returns `approved=False` and is final. An invalid API key raises `OkedAuthError`. A receipt that does not verify, or an approval with no receipt, raises `OkedReceiptError`. HTTP 429 raises `OkedTooManyPendingError` (too many approvals are already waiting in Telegram, on the dashboard, or in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679)). Other HTTP errors raise `OkedHttpError`.
 
 If the backend cannot be reached, `approve` raises `OkedBackendUnreachableError`. That is the outage signal. `high_stakes` should be denied. Lower tiers may proceed unless `OKED_STRICT_FAIL_CLOSED=1` (or `strict_fail_closed=True`), which denies every sensitive action during an outage. `degraded_decision(tier, strict_fail_closed=...)` applies that rule. A request the backend accepted and nobody answered is `decision="timeout"`, not an outage.
 

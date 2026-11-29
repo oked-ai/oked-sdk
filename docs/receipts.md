@@ -28,7 +28,7 @@ oversight). It does not by itself make anyone compliant.
 - **Who decided, and how honestly that is known.** `decider.kind` is `human`,
   `rule` or `system`, and `decider.assurance` says how the human was
   verified. `channel` is a linked Telegram account or a signed-in dashboard
-  session. `mobile` is reserved for the upcoming iPhone app.
+  session. `mobile` is the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679).
   `device_verified` means that app checked Face ID or the device passcode.
   `passkey` is planned. Rules and timeouts are labeled as such and never
   look like human approvals.
@@ -41,7 +41,7 @@ oversight). It does not by itself make anyone compliant.
 
 - **That a specific person was present.** `channel` assurance proves the
   Telegram account or the dashboard session, not the person at the keyboard.
-  `device_verified` means the upcoming iPhone app checked Face ID or the
+  `device_verified` means the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679) checked Face ID or the
   device passcode. The phone itself reports that check. Passkey step-up
   (assurance `passkey`) is planned.
 - **That the action then ran, or what it returned.** A receipt covers the
@@ -105,8 +105,8 @@ A receipt is a JSON envelope:
 | `decision` | `approved`, `denied` or `timed_out` (nobody answered in time, so OKed denied it). |
 | `decider.kind` | `human`, `rule` (a rule the operator wrote; `rule_id` set) or `system` (`reason`: `timeout`, or `classified_safe` when OKed's classifier found the action low risk and allowed it without asking). |
 | `display_digest` | SHA-256 of the rendered card, or `null` when nothing was rendered. |
-| `decider.assurance` | `none`, `channel`, `device_verified`, or `passkey`. `device_verified` means the upcoming iPhone app checked Face ID or the device passcode. `passkey` is planned. |
-| `decider.channel` | `telegram`, `dashboard`, or `mobile`. `mobile` is reserved for the upcoming iPhone app. `null` for rules and the system. |
+| `decider.assurance` | `none`, `channel`, `device_verified`, or `passkey`. `device_verified` means the OKed iPhone app checked Face ID or the device passcode. `passkey` is planned. |
+| `decider.channel` | `telegram`, `dashboard`, or `mobile`. `mobile` is the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679). `null` for rules and the system. |
 | `same_person` | True when a human approved an action from an agent they run themselves. Shown, not blocked. |
 | `summary` | The rendered title, or `null` when the operator turned summaries off (titles can contain file names or email addresses). |
 | `chain_id` | `op_<operator id>`, or `key_<API key id>` for a key with no operator. |

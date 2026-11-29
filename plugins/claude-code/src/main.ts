@@ -7,7 +7,7 @@
  * This hook never returns permissionDecision "allow" and never sets updatedInput.
  */
 import { spawn } from "child_process";
-import { decide, errorInfo, logDecision, maskKey, pairDevice, pluginHookYieldsToSettingsHook } from "@oked/hook-core";
+import { decide, errorInfo, logDecision, maskKey, pairDevice, pairFooter, pluginHookYieldsToSettingsHook } from "@oked/hook-core";
 import type { HookInput } from "@oked/sdk";
 
 const PLUGIN_VERSION = __OKED_PLUGIN_VERSION__;
@@ -153,10 +153,7 @@ async function runPair(): Promise<void> {
     noBrowser,
     retryCommand: "/oked:pair",
     scanLine: "  Or scan this with your phone camera:",
-    footerLines: (verificationUri) => [
-      `  (Or visit ${verificationUri} and enter the code above.)`,
-      "  Approve in Telegram or on the web dashboard. The iPhone app is coming soon.",
-    ],
+    footerLines: pairFooter,
   });
   if (!apiKey) return;
 

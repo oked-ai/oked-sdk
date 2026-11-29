@@ -24,7 +24,7 @@ const CLASSIFICATION_NOTES = [
 ];
 
 const DECISION_NOTE =
-  "Decisions happen in Telegram or on the web dashboard (https://oked.ai/dashboard). The iPhone app is coming soon.";
+  "Decisions happen in Telegram, on the web dashboard (https://oked.ai/dashboard), or in the OKed iPhone app (https://apps.apple.com/app/oked/id6824192679).";
 
 const NOTES = [...CLASSIFICATION_NOTES, DECISION_NOTE];
 

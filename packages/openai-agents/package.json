@@ -1,7 +1,7 @@
 {
   "name": "@oked/openai-agents",
   "version": "0.6.27",
-  "description": "OKed for the OpenAI Agents SDK. Gates risky tool calls behind a human approval in Telegram or on the web dashboard.",
+  "description": "OKed for the OpenAI Agents SDK. Gates risky tool calls behind a human approval in Telegram, on the web dashboard, or in the OKed iPhone app.",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

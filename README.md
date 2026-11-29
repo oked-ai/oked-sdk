@@ -35,7 +35,7 @@
 
 OKed is an approval layer for AI coding agents ([oked.ai](https://oked.ai)). Before a risky tool call runs, OKed shows it to a person. Approve, and the action continues. Deny, or let the 10 minute window expire, and the action does not run.
 
-Decisions are made in **Telegram** and on the **[web dashboard](https://oked.ai/dashboard)**. You can use either or both. Web push is an optional notification for the dashboard. The iPhone app is coming soon. Questions: [contact@oked.ai](mailto:contact@oked.ai).
+Decisions are made in **Telegram**, on the **[web dashboard](https://oked.ai/dashboard)**, and in the **[OKed iPhone app](https://apps.apple.com/app/oked/id6824192679)**. You can use any of them. The iPhone app approves or denies with Face ID. Web push is an optional notification for the dashboard. Questions: [contact@oked.ai](mailto:contact@oked.ai).
 
 Classification looks at the kind of effect, not the command name, and it runs on your machine. Reads and other actions with no detected side effect are `safe` and run with no notification. Reversible local changes are `warning`: they run, and the terminal logs them. Destructive, irreversible, or outward-facing actions are `review` or `high_stakes` and wait for a person. That includes `rm` of non-temp data, PowerShell `Remove-Item -Recurse`, `rmdir /s` and `del /s`, `format` of a drive, a drive root or home directory, `git clean -fdx` and `find -delete` outside a temp or build directory, and a force push. Temp-directory and build-output cleanup stays a log line. So does `rm -rf` of a relative `node_modules` path, including `backend/node_modules`. A parenthesis subshell, a brace group, a loop or `if` body, and a command substitution inside double quotes are classified by the inner command. Claude Code runs the hook for each tool call a subagent makes. A command that only runs inside a test or a script file is not a separate tool call.
 
@@ -43,7 +43,7 @@ The Claude Code integration is a `PreToolUse` hook (`oked-hook`) in its own proc
 
 ## Quick start
 
-[Sign up](https://oked.ai/signup), then link Telegram or open the [dashboard](https://oked.ai/dashboard). That is where approvals show up.
+[Sign up](https://oked.ai/signup), then link Telegram, open the [dashboard](https://oked.ai/dashboard), or use the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679). That is where approvals show up.
 
 | Agent | Install |
 |---|---|
@@ -97,7 +97,7 @@ await createPayment(amount, recipient);
 
 An explicit denial is final. An invalid API key, a receipt that does not verify, and an unexpected error deny the action. If nobody answers within 10 minutes, the decision is `timeout`, which denies.
 
-If the backend is unreachable, OKed denies `high_stakes` and, by default, allows lower tiers. Set `OKED_STRICT_FAIL_CLOSED=1` (or `strictFailClosed: true`) to deny every sensitive action during an outage. HTTP 429 (too many approvals already waiting) is not an outage: the action is denied until those are decided in Telegram or on the dashboard.
+If the backend is unreachable, OKed denies `high_stakes` and, by default, allows lower tiers. Set `OKED_STRICT_FAIL_CLOSED=1` (or `strictFailClosed: true`) to deny every sensitive action during an outage. HTTP 429 (too many approvals already waiting) is not an outage: the action is denied until those are decided in Telegram, on the dashboard, or in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679).
 
 On Claude Code, a device that is not paired returns `ask`, so Claude's own permission prompt can decide. Codex, Cursor, and Copilot deny that case (`Pair first: run` the host's init command). Codex treats `ask` as a failed hook and still runs the tool. Cursor accepts `ask` on `preToolUse` and does not enforce it. Copilot cloud agent and CLI autopilot turn `ask` into deny. The OpenClaw plugin denies sensitive calls when no API key is set. A LangGraph tool wrapped with `@oked/langgraph` denies the same way: with no API key the tool does not run, and the model receives the reason. The Vercel AI SDK package does the same: no API key denies a sensitive tool, and a denial or a timeout is returned to the model. The OpenAI Agents SDK package denies sensitive calls when no API key is set and returns that text as the tool result.
 

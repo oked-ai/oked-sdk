@@ -15,7 +15,7 @@ npm install @oked/hook-core
 
 This package has no `init` command. Install a host package (`@oked/claude-code`, `@oked/codex`, `@oked/cursor`, or `@oked/copilot`) unless you are building a hook.
 
-Decisions are made in Telegram or on the [web dashboard](https://oked.ai/dashboard). The iPhone app is coming soon. Questions: [contact@oked.ai](mailto:contact@oked.ai).
+Decisions are made in Telegram, on the [web dashboard](https://oked.ai/dashboard), or in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679). Questions: [contact@oked.ai](mailto:contact@oked.ai).
 
 ## What `decide()` does
 

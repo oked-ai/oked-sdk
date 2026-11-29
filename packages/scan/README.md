@@ -15,7 +15,7 @@ npx @oked/scan --json
 
 The published binary name is `oked-scan` (`npx @oked/scan` runs it). Node.js 18 or newer.
 
-Decisions for a later install happen in Telegram or on the [web dashboard](https://oked.ai/dashboard). The iPhone app is coming soon. Questions: [contact@oked.ai](mailto:contact@oked.ai).
+Decisions for a later install happen in Telegram, on the [web dashboard](https://oked.ai/dashboard), or in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679). Questions: [contact@oked.ai](mailto:contact@oked.ai).
 
 ## What it reads
 
@@ -42,7 +42,7 @@ Commands in the report are truncated. Values that look like tokens, passwords, o
 
 ## Next step
 
-There is no `@oked/cli` package. The closing line leads with how many high-stakes commands would have waited for a yes, and the two or three most common high-stakes kinds in plain words (force-push, rm -rf / file delete, destructive SQL, prod deploy, and so on). It then says how many worth a look would also have waited. Test runners and scripts stay out of both of those counts. They stay in the totals, on their own line, with how to allow them. The install command for the history that was parsed comes next, then `https://oked.ai`. If history exists and nothing would have paused, the report says so and does not invent a count. If no Claude Code transcripts and no Codex rollout sessions are found, it says that no history was found at the paths checked, suggests `--path <dir>`, and does not print a zero table. A short line says decisions happen in Telegram or on the web dashboard. The iPhone app is coming soon.
+There is no `@oked/cli` package. The closing line leads with how many high-stakes commands would have waited for a yes, and the two or three most common high-stakes kinds in plain words (force-push, rm -rf / file delete, destructive SQL, prod deploy, and so on). It then says how many worth a look would also have waited. Test runners and scripts stay out of both of those counts. They stay in the totals, on their own line, with how to allow them. The install command for the history that was parsed comes next, then `https://oked.ai`. If history exists and nothing would have paused, the report says so and does not invent a count. If no Claude Code transcripts and no Codex rollout sessions are found, it says that no history was found at the paths checked, suggests `--path <dir>`, and does not print a zero table. A short line says decisions happen in Telegram, on the web dashboard (https://oked.ai/dashboard), or in the OKed iPhone app (https://apps.apple.com/app/oked/id6824192679).
 
 | History parsed | Command |
 |---|---|
@@ -115,7 +115,7 @@ Top risky commands
 1 routine command (test runners, scripts) would also ask under Claude Code's default sandbox setting.
 To allow those without a prompt, turn on the Bash sandbox and set allowUnsandboxedCommands to false in ~/.claude/settings.json or .claude/settings.local.json.
 
-Decisions happen in Telegram or on the web dashboard (https://oked.ai/dashboard). The iPhone app is coming soon.
+Decisions happen in Telegram, on the web dashboard (https://oked.ai/dashboard), or in the OKed iPhone app (https://apps.apple.com/app/oked/id6824192679).
 
 7 high-stakes commands would have waited for your yes, including 3 rm -rf / file delete, 2 force-pushes and 2 prod deploys. 2 worth a look would also have waited.
 Get a yes/no in Telegram before your agent runs them:
@@ -137,7 +137,7 @@ Window        all history
 No Claude Code or Codex history was found at the paths checked.
 Pass --path <dir> to read a different directory.
 
-Decisions happen in Telegram or on the web dashboard (https://oked.ai/dashboard). The iPhone app is coming soon.
+Decisions happen in Telegram, on the web dashboard (https://oked.ai/dashboard), or in the OKed iPhone app (https://apps.apple.com/app/oked/id6824192679).
 
 Get a yes/no in Telegram before your agent runs a risky command:
   npm install -g @oked/claude-code && oked init
