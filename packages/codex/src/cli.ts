@@ -1,16 +1,12 @@
 #!/usr/bin/env node
 import { existsSync } from "fs";
-import { maskKey, pairDevice, writeOkedConfig } from "@oked/hook-core";
+import { maskKey, pairDevice, pairFooter, writeOkedConfig } from "@oked/hook-core";
 import { OKedClient, OKED_CONFIG_PATH } from "@oked/sdk";
 import { codexHookInstalled, hooksPath, installCodexHook, uninstallCodexHook } from "./install.js";
 import { CLIENT_VERSION, PAIR_COMMAND } from "./version.js";
 
 const BACKEND = process.env.OKED_BACKEND_URL || "https://api.oked.ai";
 const NO_BROWSER = process.argv.includes("--no-browser");
-
-function footer(uri: string): [string, string] {
-  return [`  (Or visit ${uri} and enter the code above.)`, "  The iPhone app is coming soon."];
-}
 
 async function init(): Promise<void> {
   const cwd = process.cwd();
@@ -48,7 +44,7 @@ async function init(): Promise<void> {
     noBrowser: NO_BROWSER,
     retryCommand: PAIR_COMMAND,
     scanLine: "  Or scan this with your phone camera. It opens the pairing page in the browser.",
-    footerLines: footer,
+    footerLines: pairFooter,
   });
   if (!apiKey) return;
   writeOkedConfig(apiKey, BACKEND);

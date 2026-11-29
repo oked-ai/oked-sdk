@@ -7,6 +7,7 @@ Decisions are made in Telegram, on the [web dashboard](https://oked.ai/dashboard
 ## Unreleased
 
 - Public docs say approvals can be done in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679), alongside Telegram and the [web dashboard](https://oked.ai/dashboard). The app approves or denies with Face ID. Rules are created on the web dashboard.
+- Pairing in `oked init`, `oked-codex init`, `oked-cursor init`, `oked-copilot init`, and `/oked:pair` says you can approve in the OKed iPhone app (https://apps.apple.com/app/oked/id6824192679), Telegram, or the web dashboard.
 - The `@oked/scan` report names Telegram, the web dashboard, and the OKed iPhone app as where a later install's approvals are decided.
 - Public docs no longer state a price. The receipt key URL is fixed at https://api.oked.ai and is not taken from the backend address. Local development may use loopback http.
 
