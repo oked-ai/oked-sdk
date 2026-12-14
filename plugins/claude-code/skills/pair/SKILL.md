@@ -14,7 +14,7 @@ Do this:
 node "${CLAUDE_PLUGIN_ROOT}/scripts/oked-hook.mjs" pair --no-browser
 ```
 
-2. Show the user the pairing link the script prints. They open it and approve in Telegram or on the web dashboard. A terminal also prints a QR code of that link. The phone camera opens the link in the browser. Later approvals can be done in Telegram, on the web dashboard, or in the OKed iPhone app (https://apps.apple.com/app/oked/id6824192679).
+2. Show the user the pairing link the script prints. They open it and approve in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679), Telegram, or on the web dashboard. A terminal also prints a QR code of that link. The phone camera opens the link in the browser. Later approvals use those same places.
 
 3. If the script says the API key was saved to the plugin configuration, tell the user to start a new Claude Code session. Do not ask them to paste the key.
 

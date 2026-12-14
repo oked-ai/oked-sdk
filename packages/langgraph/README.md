@@ -131,7 +131,7 @@ Failure handling, when the tool would have needed a person:
 
 The text returned to the model always says the action was not run and not to retry the same call. `ToolNode` receives that as a `ToolMessage` with `status: "error"`. Throwing would let `ToolNode` replace the reason with "Please fix your mistakes", which reads as a transient error.
 
-A cached user rule can send a `safe` or `warning` call to the backend, which applies the rule and signs the receipt. Edit rules in Telegram (Rule on the card) or on the dashboard (the gear on a card, or Rules).
+A cached user rule can send a `safe` or `warning` call to the backend, which applies the rule and signs the receipt. Edit rules on the web dashboard (the gear on a card, or Rules). On Telegram, Rule on the card opens the dashboard editor.
 
 ## Options
 

@@ -103,7 +103,7 @@ On Claude Code, a device that is not paired returns `ask`, so Claude's own permi
 
 ### Rules
 
-A rule can always allow, always deny, or change the tier. Rules match kind, title, target, body, and the working directory, and the first match wins. On Telegram, use Rule on the card. On the dashboard, use the gear on a card, or open Rules. A rule's decision gets a receipt marked as a rule. See [Rules](https://oked.ai/docs#rules).
+A rule can always allow, always deny, or change the tier. Rules match kind, title, target, body, and the working directory, and the first match wins. Rules are created and edited on the web dashboard: use the gear on a card, or open Rules. On Telegram, Rule on the card opens the dashboard editor. A rule's decision gets a receipt marked as a rule. See [Rules](https://oked.ai/docs#rules).
 
 ## Packages
 
@@ -170,7 +170,7 @@ git push origin main --tags
 - Product and docs: [oked.ai](https://oked.ai), [oked.ai/docs](https://oked.ai/docs)
 - Sign up: [oked.ai/signup](https://oked.ai/signup)
 - Dashboard: [oked.ai/dashboard](https://oked.ai/dashboard)
-- Security: [oked.ai/security](https://oked.ai/security) and [SECURITY.md](./SECURITY.md)
+- Security: [oked.ai/privacy](https://oked.ai/privacy) and [SECURITY.md](./SECURITY.md)
 - Contact: [contact@oked.ai](mailto:contact@oked.ai)
 - Issues: [github.com/oked-ai/oked-sdk/issues](https://github.com/oked-ai/oked-sdk/issues)
 - Changelog: [CHANGELOG.md](./CHANGELOG.md)

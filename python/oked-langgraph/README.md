@@ -114,7 +114,7 @@ Unknown tool names are `review` unless you set `tier`, `always_allow`, or `min_t
 
 `min_tier` is the lowest tier that waits. The default is `review`, so `safe` and `warning` run. `OKED_MIN_TIER` is used when `min_tier` is omitted. `warning` does not wait on tier alone. `always_approve` is a list of exact tool names that always wait, at `high_stakes`. `always_allow` is a list of exact tool names that never wait.
 
-A cached user rule can send a `safe` or `warning` call to the backend, which applies the rule and signs the receipt. Edit rules in Telegram (Rule on the card) or on the dashboard (the gear on a card, or Rules).
+A cached user rule can send a `safe` or `warning` call to the backend, which applies the rule and signs the receipt. Edit rules on the web dashboard (the gear on a card, or Rules). On Telegram, Rule on the card opens the dashboard editor.
 
 ## Options
 

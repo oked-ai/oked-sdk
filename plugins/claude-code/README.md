@@ -17,7 +17,7 @@ From a shell, the same two steps are `claude plugin marketplace add oked-ai/oked
 
 ## Pair
 
-Run `/oked:pair`. The script prints a pairing link and, in a terminal, a QR code. Open the link and approve it in Telegram or on the web dashboard. A later approval can also be done in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679). The script then saves the API key into the plugin's API key field when the `claude` command can do that. Otherwise it prints the key once so you can paste it into `/plugin configure oked@oked`. Do not paste the key into the chat.
+Run `/oked:pair`. The script prints a pairing link and, in a terminal, a QR code. Open the link and approve it in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679), Telegram, or on the web dashboard. The script then saves the API key into the plugin's API key field when the `claude` command can do that. Otherwise it prints the key once so you can paste it into `/plugin configure oked@oked`. Do not paste the key into the chat.
 
 The API key field is marked sensitive. Claude Code stores it outside `settings.json` and passes it to the hook as `CLAUDE_PLUGIN_OPTION_APIKEY`. This plugin reads the API key only from that field. While it is empty, a risky action returns `ask`, so Claude Code's own permission prompt can decide.
 
