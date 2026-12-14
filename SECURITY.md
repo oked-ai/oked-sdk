@@ -1,6 +1,6 @@
 # Security Policy
 
-OKed is a human-in-the-loop approval layer for AI agents. The product security page, including what OKed stores and how to delete an account, is [oked.ai/security](https://oked.ai/security). This file is how to report a vulnerability in these packages, and how receipt verification is anchored.
+OKed is a human-in-the-loop approval layer for AI agents. The privacy page, including what OKed stores and how to delete an account, is [oked.ai/privacy](https://oked.ai/privacy). This file is how to report a vulnerability in these packages, and how receipt verification is anchored.
 
 Decisions are made in Telegram, on the [web dashboard](https://oked.ai/dashboard), and in the [OKed iPhone app](https://apps.apple.com/app/oked/id6824192679). The app approves or denies with Face ID.
 
@@ -15,7 +15,7 @@ We support the latest published minor of each `@oked/*` package. All packages ar
 Please do not open a public GitHub issue for security problems.
 
 - Preferred: open a [private security advisory](https://github.com/oked-ai/oked-sdk/security/advisories/new) on this repository.
-- Email [contact@oked.ai](mailto:contact@oked.ai), the address on [oked.ai/security](https://oked.ai/security).
+- Email [contact@oked.ai](mailto:contact@oked.ai), the address on [oked.ai/privacy](https://oked.ai/privacy).
 
 We aim to acknowledge reports within 72 hours and to ship a fix or mitigation as quickly as the severity warrants. We credit reporters who want acknowledgement once a fix is released.
 
