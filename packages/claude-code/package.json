@@ -48,6 +48,6 @@
     "@oked/sdk": "0.6.27"
   },
   "devDependencies": {
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   }
 }
